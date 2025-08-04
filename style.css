@@ -1,0 +1,303 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: white;
+  color: #000;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 20px 5%;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background-color: rgba(255, 255, 255, 0.05); /* شفافية */
+  backdrop-filter: blur(10px); /* تأثير الزجاج */
+  -webkit-backdrop-filter: blur(10px); /* دعم لسفاري */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* خط خفيف */
+}
+
+.logo {
+  height: 60px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+
+.nav-links a {
+  color: #ccc; /* رمادي فاتح */
+  text-decoration: none;
+  padding: 8px 12px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #d70000; /* أبيض عند الـ hover */
+}
+
+/* الخط الأحمر تحت اللينك الفعّال */
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #fff; /* أحمر من لون اللوجو */
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+  padding-top: 30vh;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+.hamburger {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #ccc;
+}
+
+/* شكل القائمة الأساسية */
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+/* ======= Workshops Section ======= */
+/* ======= Workshops Section ======= */
+.workshops-section {
+  padding: 60px 20px;
+  background-color: #0d0d0d; /* خلفية غامقة */
+  color: white;
+  text-align: center;
+}
+
+.workshops-section h2 {
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ======= Grid Layout ======= */
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ======= Workshop Card ======= */
+.workshop-card {
+  background-color: #1b1b1b;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.35s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.workshop-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3); /* ظل أحمر */
+}
+
+/* ======= Workshop Image ======= */
+.workshop-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* ======= Workshop Content ======= */
+.workshop-content {
+  padding: 20px;
+  text-align: left;
+}
+
+.workshop-content h3 {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.workshop-content p {
+  color: #bbb;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+/* ======= View Link ======= */
+.view-link {
+  color: #e50914; /* لون أحمر من اللوجو */
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.view-link:hover {
+  color: #ff3d3d;
+}
+.swiper {
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+}
+
+.swiper-pagination-bullets {
+  bottom: 0px !important;
+}
+
+.workshop-grid {
+  display: flex !important;
+  gap: 30px;
+}
+
+.workshop-card {
+  width: 320px;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+      position: fixed;
+      top: 0;
+      right: -250px;
+    width: 200px;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 20px;
+    gap: 20px;
+    transition: right 0.3s ease-in-out;
+    z-index: 999;
+  }
+  .nav-links.show {
+    right: 0;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+      font-size: 18px;
+    }
+    .hamburger {
+        display: block;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    z-index: 1000;
+}
+.navbar {
+    justify-content: space-between;
+}
+
+.nav-links {
+    position: absolute;
+    top: 60px; /* تحت النافبار */
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    display: none; /* بتظهر عند الضغط */
+    gap: 15px;
+    z-index: 999;
+  }
+
+  .nav-links.show {
+    display: flex;
+}
+@media (max-width: 768px) {
+  .workshop-grid {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .workshop-card {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+
+}
+
+/* .workshop-card img {
+  height: 160px;
+}
+
+.carousel-btn {
+  font-size: 1.4rem;
+  padding: 8px 12px;
+} */
+

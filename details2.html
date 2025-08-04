@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workshop Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+
+        nav {
+
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background-color: rgba(255, 255, 255, 0.05);
+            /* شفافية */
+            backdrop-filter: blur(10px);
+            /* تأثير الزجاج */
+            -webkit-backdrop-filter: blur(10px);
+            /* دعم لسفاري */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            /* خط خفيف */
+        }
+
+        nav img {
+            height: 60px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #666;
+            /* لون رمادي */
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #e50914;
+            /* أحمر عند الوقوف */
+        }
+
+
+        .hero {
+            background-image: url(images/about.jpg);
+            /* ← غيّري اسم الصورة */
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+            text-shadow: 2px 2px 10px #000;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px 20px;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .details img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .info {
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .info h3 {
+            color: #e50914;
+            margin-top: 20px;
+        }
+
+        .info p {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .book-btn {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin-top: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+
+        .form-container {
+            display: none;
+            padding: 30px;
+            background-color: #111;
+            margin: 40px 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin-inline: auto;
+        }
+
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .form-container button {
+            background-color: #e50914;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+
+        .confirmation {
+            text-align: center;
+            margin-top: 20px;
+            color: #0f0;
+            font-weight: bold;
+            display: none;
+        }
+
+        .video-review {
+            background-color: #1a1a1a;
+            padding: 40px 20px;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .video-review h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .video-box {
+            margin: 40px auto;
+            width: 100%;
+            max-width: 500px;
+            background-color: #000;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 60, 60, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .video-box video {
+            width: 100%;
+            max-height: 450px;
+            /* صغرنا الارتفاع */
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .main-footer {
+            background-color: #111;
+            color: #fff;
+            padding: 25px 8%;
+            margin-top: 40px;
+            font-family: 'Poppins', sans-serif;
+            border-top: 3px solid #f55858;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+
+        .footer-links h4,
+        .footer-social h4 {
+            margin-bottom: 10px;
+            color: #f55858;
+            font-size: 16px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 6px;
+        }
+
+        .footer-links ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: #f55858;
+        }
+
+        .footer-social .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .footer-social .social-icons a {
+            color: #fff;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social .social-icons a:hover {
+            color: #f55858;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 8px;
+            border-top: 1px solid #444;
+            padding-top: 8px;
+            color: #aaa;
+        }
+
+
+        /* Animation */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 10px rgba(255, 60, 60, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(255, 60, 60, 0.7);
+            }
+
+            100% {
+                box-shadow: 0 0 10px rgba(255, 60, 60, 0.4);
+            }
+        }
+
+
+        .video-box video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .details {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ Navbar -->
+    <nav>
+        <img src="images/MAS WHITE LOGO.png" alt="Logo" />
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us </a></li>
+            <li><a href="workshop.html">Workshops</a></li>
+            <li><a href="contuct.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ✅ Hero Section -->
+    <div class="hero">
+        <h1>ACTING</h1>
+    </div>
+
+    <!-- ✅ Details Section -->
+    <div class="details">
+        <img src="images/traner3.jpeg" alt="Workshop" /> <!-- ← غيّري الصورة -->
+        <div class="info">
+            <h3>IN THIS WORKSHOP YOU WILL LEARN:</h3>
+            <p>* ntroduction into Acting</p>
+            <p> Difference between acting for cinema, Drama and Theatre.</p>
+            <p> * Camera training.</p>
+            <p> How to read and break down a script.</p>
+            <p> How to create a character with the physical aspects on Camera.</p>
+            <h3>More Topics:</h3>
+            <p>
+                Relaxation, concentration and Imagination trainings.</p>
+            <p> . Rules of improvisation.</p>
+            <p> . Paint from Life.</p>
+            <p> . Create your own style</p>
+            <p> . Five questions and 3D methods
+
+            </p>
+            <h3>NOTES:</h3>
+            <p>. A professional on-set experience with the lighting and mics to have a (Showreel) to help you start your
+                career professionally.</p>
+            <p>.start your career professionally.
+            </p>
+            <p>. The talented trainees will be chosen to act with our talented instructor in his upcoming play</p>
+
+
+            <button class="book-btn" onclick="showForm()">Book now </button>
+        </div>
+    </div>
+
+    <!-- ✅ Form Section -->
+    <div class="form-container" id="bookingForm">
+        <input type="text" placeholder="الاسم" required />
+        <input type="email" placeholder="البريد الإلكتروني" required />
+        <input type="tel" placeholder="رقم الهاتف" required />
+        <button onclick="submitForm()">Submit</button>
+        <p class="confirmation" id="confirmation">تم الإرسال! سيتم التواصل معك قريبًا.</p>
+    </div>
+    <section class="video-review">
+        <h2>🎥 Workshop Review</h2>
+        <div class="video-box">
+            <video controls>
+                <source src="videos/review3.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+    <!-- Footer -->
+    <div class="footer-content">
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="workshop.html">Workshops</a></li>
+                <li><a href="contuct.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/share/18bwQJZrXE/?mibextid=wwXIfr" target="_blank"><i
+                        class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/masmediaandartsschool?igsh=MXQ4ejBsdzkwdXdpNQ==" target="_blank"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 All rights reserved to MASS Academy</p>
+    </div>
+    </div>
+    </footer>
+
+    <script>
+        function showForm() {
+            document.getElementById("bookingForm").style.display = "block";
+            document.getElementById("bookingForm").scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitForm() {
+            document.getElementById("confirmation").style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | MASS Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* ====== Navbar ====== */
+        nav {
+
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background-color: rgba(255, 255, 255, 0.05);
+            /* شفافية */
+            backdrop-filter: blur(10px);
+            /* تأثير الزجاج */
+            -webkit-backdrop-filter: blur(10px);
+            /* دعم لسفاري */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            /* خط خفيف */
+        }
+
+        nav img {
+            height: 60px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f55858;
+        }
+
+        .hero {
+            background-image: url(images/about.jpg);
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px 40px;
+            border-radius: 20px;
+        }
+
+        /* ====== Contact Section ====== */
+        .contact-section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #f55858;
+            margin-bottom: 40px;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-form,
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            padding: 12px;
+            background-color: #f55858;
+            color: #fff;
+            border: none;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: #d84444;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #f55858;
+        }
+
+        /* ====== Footer (معدّل يكون أكنز) ====== */
+        footer {
+            background-color: #000;
+            color: #fff;
+            padding: 1px;
+            margin-top: 100px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: auto;
+            gap: 25px;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            color: #f55858;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #f55858;
+        }
+
+        .footer-social .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social a {
+            font-size: 1.5rem;
+            color: #ccc;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: #f55858;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 10px;
+            padding-top: 5px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* ====== Responsive ====== */
+        @media (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <nav>
+        <img src="images/MAS WHITE LOGO.png" alt="MASS Logo" />
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="workshop.html">workshops</a></li>
+            <li><a href="contuct.html">Contact</a></li>
+        </ul>
+    </nav>
+    <section class="hero">
+        <h1>Contuct Us</h1>
+    </section>
+    <!-- ===== Contact Section ===== -->
+    <section class="contact-section">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-form">
+                <form action="#" method="post">
+                    <input type="text" placeholder="Your Name" required />
+                    <input type="email" placeholder="Your Email" required />
+                    <input type="text" placeholder="Subject" />
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> Cairo, Egypt </p>
+                <p>6 Mohamed makhlouf,Dokki
+                    Floor 3, </p>
+                <p><i class="fas fa-envelope"></i> Mediaandartsschool@gmail.com</p>
+                <p><i class="fas fa-phone-alt"></i> +20 0100 605 9518</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="workshop.html">Workshops</a></li>
+                    <li><a href="contuct.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/18bwQJZrXE/?mibextid=wwXIfr" target="_blank"><i
+                            class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/masmediaandartsschool?igsh=MXQ4ejBsdzkwdXdpNQ=="
+                        target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 All rights reserved to MASS Academy</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

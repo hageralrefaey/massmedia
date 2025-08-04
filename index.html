@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MASS - Media and Arts School</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <img src="images/MAS WHITE LOGO.png" alt="MASS Logo" class="logo" />
+
+            <div class="hamburger" onclick="toggleMenu()">
+                ☰
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="workshop.html">Workshops</a></li>
+                <li><a href="contuct.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Background Video -->
+    <section class="hero" id="home">
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="videos/student1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-content">
+            <h1>Welcome to MASS</h1>
+            <p>Media and Arts School – Where Creativity Comes to Life</p>
+
+        </div>
+    </section>
+    <section class="workshops-section" id="workshops">
+        <h2> Workshops</h2>
+        <div class="workshop-grid">
+
+            <a href="details.html" class="workshop-card">
+                <img src="images/course1.jpg" alt="Workshop 1">
+                <div class="workshop-content">
+                    <h3>DIRECT ME</h3>
+                    <p>August 2025</p>
+                    <span class="view-link">View Workshop →</span>
+                </div>
+            </a>
+
+            <a href="details3.html" class="workshop-card">
+                <img src="images/course2.jpg" alt="Workshop 2">
+                <div class="workshop-content">
+                    <h3>STEADICAM</h3>
+                    <p>August 25, 2025</p>
+                    <span class="view-link">View Workshop →</span>
+                </div>
+            </a>
+            <a href="details4.html" class="workshop-card">
+                <img src="images/course3.jpg" alt="Workshop 3">
+                <div class="workshop-content">
+                    <h3>CINEMATOGRAPHY</h3>
+                    <p>August 25, 2025</p>
+                    <span class="view-link">View Workshop →</span>
+                </div>
+            </a>
+            <a href="details2.html" class="workshop-card">
+                <img src="images/traner3.jpeg" alt="Workshop 4">
+                <div class="workshop-content">
+                    <h3>ACTING FOR FILM</h3>
+                    <p>August 25, 2025</p>
+                    <span class="view-link">View Workshop →</span>
+                </div>
+            </a>
+
+
+            <!-- Dots -->
+            <div class="swiper-pagination"></div>
+
+
+
+        </div>
+    </section>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
